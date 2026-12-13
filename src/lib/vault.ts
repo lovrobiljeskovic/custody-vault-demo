@@ -8,6 +8,13 @@ export const CSHARE: Address = "0x16F928eb87505eDD08554aa8B28c30f46F7B0c66";
 export const DEPOSIT_BATCHER: Address = "0x3bF788Df17883354e36ce484666AEDF480eC830E";
 export const REDEEM_BATCHER: Address = "0x348c6057d679C5F6Fab034d38872E40394B06849";
 
+export const CONTRACT_NAMES: Record<string, string> = {
+  [CUSDC.toLowerCase()]: "cUSDC token",
+  [CSHARE.toLowerCase()]: "cShare token",
+  [DEPOSIT_BATCHER.toLowerCase()]: "Deposit batcher",
+  [REDEEM_BATCHER.toLowerCase()]: "Redeem batcher",
+};
+
 export const DECIMALS = 6;
 export const SEPOLIA_ID = 11155111;
 

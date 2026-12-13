@@ -1,5 +1,6 @@
 import type { RunEntry } from "./recorder.ts";
-import { sameAddress } from "./utils.ts";
+import { sameAddress, short } from "./utils.ts";
+import { CONTRACT_NAMES } from "./vault.ts";
 
 export type Viewer = "public" | "custody" | "auditor" | "depositor2";
 
@@ -27,9 +28,17 @@ export interface Step {
   sender: { who: string; address?: string };
   access: string;
   decrypt: string;
+  /** The step's main transaction: the one that creates the values shown. */
   txHash?: string;
+  /** Every transaction the step sent, in order. */
+  txs: Tx[];
   values: Val[];
   role?: string;
+}
+
+export interface Tx {
+  label: string;
+  hash: string;
 }
 
 export interface Run {
@@ -80,7 +89,17 @@ export function buildRun(input: readonly RunEntry[]): Run {
     if (e.kind === "position") positions.set(`${e.role}:${batchKey(e.batch as BatchField)}`, e);
   }
 
-  const steps: Step[] = [];
+  const submitted = new Map<string, string>();
+  const delegatedOn = new Map<string, string>();
+  const takeSubmitted = (role: string, type: string, label: string, main: unknown, mainLabel: string): Tx[] => {
+    const id = `${role}:sdk:${type}:submitted`;
+    const first = submitted.get(id);
+    submitted.delete(id);
+    return [...(first && first !== main ? [{ label, hash: first }] : []), { label: mainLabel, hash: String(main) }];
+  };
+  const lastRead = new Map<string, string>();
+
+  const steps: (Omit<Step, "txs"> & { txs?: Tx[] })[] = [];
   const seen = new Set<string>();
   let batch: Run["batch"];
   let depositBatch: string | undefined;
@@ -88,6 +107,13 @@ export function buildRun(input: readonly RunEntry[]): Run {
   for (const e of entries) {
     const base = { at: e.at, key: `${e.kind}:${steps.length}` };
     switch (e.kind) {
+      case "sdk:approveUnderlying:submitted":
+      case "sdk:unwrap:submitted":
+        submitted.set(`${e.role}:${e.kind}`, String(e.txHash));
+        break;
+      case "sdk:delegation:submitted":
+        delegatedOn.set(String(e.txHash), lower(e.tokenAddress));
+        break;
       case "tx:mint":
         steps.push({
           ...base,
@@ -107,6 +133,7 @@ export function buildRun(input: readonly RunEntry[]): Run {
           access: "The cUSDC contract grants the new encrypted balance to the holder and to itself.",
           decrypt: "The shielded amount is public. Only the holder can read the resulting balance.",
           txHash: str(e.txHash),
+          txs: takeSubmitted(e.role, "approveUnderlying", "Approve", e.txHash, "Wrap"),
           values: [{ label: "Shielded", unit: "USDC", clear: str(e.amount), readers: "everyone" }],
         });
         break;
@@ -215,6 +242,9 @@ export function buildRun(input: readonly RunEntry[]): Run {
       case "shares":
       case "balance": {
         const unit = e.kind === "shares" ? "cShare" : String(e.unit ?? "cUSDC");
+        const read = `${lower(e.account)}:${lower(e.contract)}`;
+        if (e.handle && lastRead.get(read) === e.handle) break;
+        lastRead.set(read, String(e.handle));
         steps.push({
           ...base,
           title: `${who(e.role)} decrypts its ${unit} balance`,
@@ -234,6 +264,10 @@ export function buildRun(input: readonly RunEntry[]): Run {
           access: "The ACL contract records that the auditor may decrypt this account's values on the named contracts.",
           decrypt: "The auditor as well, until the delegation expires or is revoked. No signing power is given.",
           txHash: str((e.txHashes as string[]).at(-1)),
+          txs: (e.txHashes as string[]).map((hash) => {
+            const contract = delegatedOn.get(hash);
+            return { label: contract ? (CONTRACT_NAMES[contract] ?? short(contract)) : "Delegation", hash };
+          }),
           values: [],
         });
         break;
@@ -265,6 +299,7 @@ export function buildRun(input: readonly RunEntry[]): Run {
           access: "The cUSDC contract marks the amount publicly decryptable.",
           decrypt: "Everyone: leaving the confidential token makes the amount public.",
           txHash: str(e.txHash),
+          txs: takeSubmitted(e.role, "unwrap", "Unwrap request", e.txHash, "Finalize"),
           values: [{ label: "Unshielded", unit: "USDC", clear: str(e.amount), readers: "everyone" }],
         });
         break;
@@ -278,5 +313,21 @@ export function buildRun(input: readonly RunEntry[]): Run {
   for (const val of steps.flatMap((step) => step.values)) {
     if (val.delegator) val.auditorFrom = delegatedAt.get(val.delegator);
   }
-  return { steps, batch };
+  return {
+    steps: steps.map((step) => ({ ...step, txs: step.txs ?? (step.txHash ? [{ label: "View transaction", hash: step.txHash }] : []) })),
+    batch,
+  };
+}
+
+export function depositStory(entries: readonly RunEntry[]): RunEntry[] {
+  const firstAt = (match: (e: RunEntry) => boolean) => entries.filter(match).map((e) => e.at).sort()[0];
+  const redeemAt = firstAt((e) => e.kind === "redeem");
+  const paidAt = firstAt((e) => e.kind === "batch:tx" && e.event === "claimed");
+  return entries.filter((e) => {
+    if (redeemAt && e.at >= redeemAt) return false;
+    if (e.kind === "balance") return false;
+    if (e.kind === "shares") return e.role === "custody" && paidAt !== undefined && e.at > paidAt;
+    if (e.role !== "custody") return ["sdk:approveUnderlying:submitted", "tx:shield", "deposit", "position", "delegated:read", "denied:read"].includes(e.kind);
+    return true;
+  });
 }

@@ -64,7 +64,7 @@ export function BatchRow({ kind, batch, joinTx, account }: { kind: "deposit" | "
           {data?.state === "finalized" && `, rate ${formatUnits(data.exchangeRate.rate, data.exchangeRate.decimals)}`}
         </p>
         {actions.some((a) => a !== "quit") && (
-          <p className="text-sm text-muted-foreground">A keeper normally sends this. Anyone may, so the desk never depends on it.</p>
+          <p className="text-sm text-muted-foreground">A keeper normally sends this. Anyone may, so a withdrawal never depends on it.</p>
         )}
         {error && (
           <p className="text-sm wrap-break-word text-destructive" role="alert">

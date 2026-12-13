@@ -2,7 +2,7 @@
 
 import type { Address, Hex } from "viem";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { batchOf, type RunEntry } from "@/lib/recorder";
 import type { Viewer } from "@/lib/steps";
@@ -74,7 +74,7 @@ export function Desk({ account, viewer, entries }: { account: Address; viewer: V
 
         <Card>
           <CardHeader>
-            <CardTitle>Batches</CardTitle>
+            <CardTitle>Instructions in progress</CardTitle>
           </CardHeader>
           <CardContent>
             {joined.length === 0 ? (
@@ -111,21 +111,12 @@ export function Desk({ account, viewer, entries }: { account: Address; viewer: V
         </Card>
       </div>
 
+      <div className="grid gap-5">
       <Card>
         <CardHeader>
-          <CardTitle>Move funds</CardTitle>
+          <CardTitle>Instructions</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-5">
-          <ActionForm
-            title="Mint and shield"
-            hint="Testnet only: mints mock USDC, then wraps it into cUSDC. The shielded amount is public, so shield more than any one deposit, and well before it."
-            field="Amount in USDC"
-            button="Mint and shield"
-            steps={["Mint mock USDC, if the wallet holds less than the amount", "Approve the cUSDC contract to take it", "Wrap the USDC into cUSDC"]}
-            done="Minted and shielded. Decrypt balances to see the new cUSDC balance."
-            run={desk.mintAndShield}
-          />
-          <Separator />
           <ActionForm
             title="Allocate to vault"
             hint="Joins the open deposit batch with an encrypted amount. Shares arrive when the batch settles, about hourly."
@@ -167,6 +158,28 @@ export function Desk({ account, viewer, entries }: { account: Address; viewer: V
           />
         </CardContent>
       </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Testnet funding</CardTitle>
+          <CardDescription>
+            Not part of the product. A client&apos;s stablecoins are already in custody; on Sepolia this stands in for
+            that by minting mock USDC and shielding it.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ActionForm
+            title="Mint and shield"
+            hint="Mints mock USDC, then wraps it into cUSDC. The shielded amount is public, so shield more than any one deposit, and well before it."
+            field="Amount in USDC"
+            button="Mint and shield"
+            steps={["Mint mock USDC, if the wallet holds less than the amount", "Approve the cUSDC contract to take it", "Wrap the USDC into cUSDC"]}
+            done="Minted and shielded. Decrypt balances to see the new cUSDC balance."
+            run={desk.mintAndShield}
+          />
+        </CardContent>
+      </Card>
+      </div>
     </div>
   );
 }

@@ -8,7 +8,7 @@ const LINK = "block font-mono text-xs text-sealed underline";
 
 export function Timeline({ steps, viewer, current }: { steps: Step[]; viewer: Viewer; current?: number }) {
   if (steps.length === 0) {
-    return <p className="text-sm text-muted-foreground">Nothing recorded yet. Each action on the desk adds a step here.</p>;
+    return <p className="text-sm text-muted-foreground">Nothing recorded yet. Each action in the portal adds a step here.</p>;
   }
   return (
     <div className="rounded-lg border bg-card">
@@ -36,11 +36,12 @@ export function Timeline({ steps, viewer, current }: { steps: Step[]; viewer: Vi
                     {val.label}: <Value val={val} viewer={viewer} txHash={step.txHash} shown={steps.length} />
                   </span>
                 ))}
-                {step.txHash && (
-                  <a className={LINK} href={txUrl(step.txHash)} target="_blank" rel="noreferrer">
-                    View transaction {short(step.txHash)}
+                {step.txs.map((tx, n) => (
+                  <a key={tx.hash} className={LINK} href={txUrl(tx.hash)} target="_blank" rel="noreferrer">
+                    {step.txs.length > 1 && `Transaction ${n + 1} of ${step.txs.length}, `}
+                    {tx.label} {short(tx.hash)}
                   </a>
-                )}
+                ))}
                 </div>
               </TableCell>
               <TableCell className="whitespace-normal">
