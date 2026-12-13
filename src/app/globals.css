@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+    --color-public: var(--public);
+    --color-public-foreground: var(--public-foreground);
+    --color-sealed: var(--sealed);
+    --color-sealed-soft: var(--sealed-soft);
+    --color-success: var(--success);
+    --font-mono: var(--font-mono);
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-sans);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* Two colours carry the page: marigold marks what the chain shows everyone, deep blue marks
+       what the chain holds only as a handle. The rest of the theme stays quiet. */
+    --public: #f0c23b;
+    --public-foreground: #3a2c00;
+    --sealed: #1d3b63;
+    --sealed-soft: #e3eaf4;
+    --success: #1f6b3a;
+
+    --background: #f2f4f1;
+    --foreground: #18222d;
+    --card: #ffffff;
+    --card-foreground: #18222d;
+    --popover: #ffffff;
+    --popover-foreground: #18222d;
+    --primary: #18222d;
+    --primary-foreground: #ffffff;
+    --secondary: #e9ece8;
+    --secondary-foreground: #18222d;
+    --muted: #e9ece8;
+    --muted-foreground: #5a6672;
+    --accent: #e9ece8;
+    --accent-foreground: #18222d;
+    --destructive: #a3271f;
+    --border: #cfd5cf;
+    --input: #cfd5cf;
+    --ring: #1d3b63;
+    --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+    }
+  html {
+    @apply font-sans;
+    }
+}

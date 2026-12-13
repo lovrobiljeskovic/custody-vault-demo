@@ -1,0 +1,491 @@
+[
+  {
+    "at": "2026-12-13T08:05:29.604Z",
+    "role": "custody",
+    "kind": "permit:typedData",
+    "typedData": {
+      "domain": {
+        "name": "Decryption",
+        "version": "1",
+        "verifyingContract": "0x5D8BD78e2ea6bbE41f26dFe9fdaEAa349e077478",
+        "chainId": 11155111
+      },
+      "message": {
+        "publicKey": "0x0300000000000000302e35000000000300000000000000302e311300000000000000556e69666965645075626c6963456e634b6579000000000000000020030000000000000e9c6f3c0ccde2477b28152468a6970df14e6146c498f00762696403dc1846aa97250b26f353a5d71ca61ca781f0473dadccce7d2356391b998440c58bf8c602105a9f049de1ac4618d8854aeab25ea12c7b338e2339cbf192c0c4132c3386093b7393f97366ac7b6806958fe079075f174b8e2738cf2525b37c1d52947edd3619620051e0204a006ca128334d0cd75951959152aa062f78c647a20ab54b16c9629809b366ca19204c3a760e211bf8e68492d25d64cb13bd344d52d0ce0d351b71b3ca0c548b9b7a9654b76bc814af8b08c6fb387bdbb219a5f2b0f85833776b0bc2acadee16b037655ecad121e3a5b7da36474eb30ee10289f6a88c68335da3080a975539215bb4b8e0867f9b597560305eb34db05b5169c80bf8e35b745183aa5a45a365b452b48c577953d1d0c17da1c2545587631145b0c6528381af1dd4450dd0ad20967bb50bc2cab151fcc62cb0902ab07b1115f77bbee19ea96c712c77b7a32bb6df120102b88a5e17cac4842c1499303224aa7ea26ebd3996bd2a26daf8b068acc308a04451dc03dcd186dbe636765006634b6c50975d24758a89f90201c984b144c626825a12c4b1db184e41c09b62098b52c9369f00c10c46132ac653975078a26440ea52459d990b27f7387e193b6125bc8fc826849b48f7ab2401aa2d44081c6835aa01b0c72b336d669a1a2d1b6703b86f3eecc0a0ba5508587261b80426f652843292c5b7929b521590abbaf1b33e81b2c52c99c2d0e6a1829ca1225a95c63547ddb321981a968d3cb789d53c26217317801af4741b44f5cb8c82929d0a5f65a20c446b73637b108453bcdbf8673243c6a6483ce9e47708d5308cbb09a8202443434570b67c20f14d5bb511b43851a4c6bd62f828cd1a3560e684f37582c280c196199db8242054684227475c1f0a92162287b7c0cf3ee15a4a0827f44b4f5e28b04315c45ba1c0ec6906aff2b7baaa2df47b984ca1a865c6944d183546002a5348b08caabd3f431381ab6904054a1b987c7c0a006a518f9206099764a05a53caac9616ce00aaa99b047ea8b8067235eaaab7d7aa04661b747bd06453d88e0dfec8ca3a5b70ba3ecb2258ea84d4df76ae2cb7e5cff003301c",
+        "contractAddresses": [
+          "0x16F928eb87505eDD08554aa8B28c30f46F7B0c66",
+          "0x348c6057d679C5F6Fab034d38872E40394B06849",
+          "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+          "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        ],
+        "startTimestamp": "1797149129",
+        "durationDays": "30",
+        "extraData": "0x010700000000000000000000000000000000000000000000000000000000000001"
+      },
+      "primaryType": "UserDecryptRequestVerification",
+      "types": {
+        "EIP712Domain": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "name": "chainId",
+            "type": "uint256"
+          },
+          {
+            "name": "verifyingContract",
+            "type": "address"
+          }
+        ],
+        "UserDecryptRequestVerification": [
+          {
+            "name": "publicKey",
+            "type": "bytes"
+          },
+          {
+            "name": "contractAddresses",
+            "type": "address[]"
+          },
+          {
+            "name": "startTimestamp",
+            "type": "uint256"
+          },
+          {
+            "name": "durationDays",
+            "type": "uint256"
+          },
+          {
+            "name": "extraData",
+            "type": "bytes"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-13T08:06:29.066Z",
+    "role": "custody",
+    "kind": "permit:typedData",
+    "typedData": {
+      "domain": {
+        "name": "Decryption",
+        "version": "1",
+        "verifyingContract": "0x5D8BD78e2ea6bbE41f26dFe9fdaEAa349e077478",
+        "chainId": 11155111
+      },
+      "message": {
+        "publicKey": "0x0300000000000000302e35000000000300000000000000302e311300000000000000556e69666965645075626c6963456e634b65790000000000000000200300000000000085b33a5751327130448be81385643e08176e0a732b3a8341a0733ec91651d02b167a2b7d81a2b23b946d50732980d5c7a3ac1dc1f3614f91c5ef9499950a1f05d4241700462fe8802c0420a6e15ee65358e542668f23a9557c39f3142a6c9a14bce82553006f20a34c70ea3dd47456172258e7e90bf4da11a65b4d2db47bf2e69608a61b0f196645eba931087bbd7563d70c53f69b38cf3b7508e6198e47bea893bdf9dca39456154620c86225a9fa0741a83663b2085ab4a88a8eb1618d02beaa6c3486b1c5ffdb838409740ff83b0c6a25325975608c061d676628682c37ca86b8569b43e979dd88508b1b1c3a8947a9518c48e15517c39c8ee133887989ab02a4e334220bb6c8f14b9e38295523ca1d94b929b49594ae1875bafc327c71493bd63d418876fd481667f2a1ff4468e9aa35c6d28dad1020941453823a7cb57b3cb0c6679a6b224f771c35f72a943375b2371d88fa1950979141a38b0b07857e401e52b0480a92b3b6a3bbbf41008cdb76a697718ce29956a59716b0b8e8548b10278402a4b4742382c0255df2a0915d413e2eac359f527394e7778740cad926a1f338cc49f1548e88a762bc9246920fd8263aa89a160077c470470cb739cc6a5b81ba5bbe44ebaf1307a200a98e4464c6ab8714f916137485a46e940507d34534eb6c1f7c16dfc8011810a0062547b6d99a886c8d6c73b64be791b828af56214f01f22d09c439bbf79d8d82603d230de252b40fa20d8f64929e8134d600ccf3066c152c66516a2d3ba141a2e68dd5bc8d5e6b976b775d7fe66b742940b6a87becb8acb111c8b29a1677c11c702254e94140cc24cc2cb4024dab9dd4910d9c805e58309714615e4810b1834084b2b5bf3871312e478875698fed200c112b64e77692613c690ee36bbcc31f3ae5b5f2e840fa53652e2c4aa6964cfa37266c6c2598643e5cf4afc4150423c7441af8a879e9692f1c49d827886f81bc087953bb338ea1b8bf757a87612705d7c57aff3232dc285390232275a9a7f344bb6c8bcbe3591e68d1781eac442c91735a2b1990e36367925b815c44cf6c639fd097def340b880e18be0338e3601a3b184adc24cc3a4f21bacb0252a04fcbfa91a9a3b48a3",
+        "contractAddresses": [
+          "0x16F928eb87505eDD08554aa8B28c30f46F7B0c66",
+          "0x348c6057d679C5F6Fab034d38872E40394B06849",
+          "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+          "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        ],
+        "startTimestamp": "1797149188",
+        "durationDays": "30",
+        "extraData": "0x010700000000000000000000000000000000000000000000000000000000000001"
+      },
+      "primaryType": "UserDecryptRequestVerification",
+      "types": {
+        "EIP712Domain": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "name": "chainId",
+            "type": "uint256"
+          },
+          {
+            "name": "verifyingContract",
+            "type": "address"
+          }
+        ],
+        "UserDecryptRequestVerification": [
+          {
+            "name": "publicKey",
+            "type": "bytes"
+          },
+          {
+            "name": "contractAddresses",
+            "type": "address[]"
+          },
+          {
+            "name": "startTimestamp",
+            "type": "uint256"
+          },
+          {
+            "name": "durationDays",
+            "type": "uint256"
+          },
+          {
+            "name": "extraData",
+            "type": "bytes"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-13T08:06:37.508Z",
+    "role": "custody",
+    "kind": "tx:mint",
+    "txHash": "0xd56452debecd5fca306e92d25e751bebdf08ec639f023c956d9108e51dee72fc",
+    "from": "0x552833e25d461C7acbA395f3f091d6081E929700",
+    "amount": "10000000"
+  },
+  {
+    "at": "2026-12-13T08:06:37.859Z",
+    "role": "custody",
+    "kind": "sdk:approveUnderlying:submitted",
+    "type": "approveUnderlying:submitted",
+    "txHash": "0x8c2edc8a65a2670bca96199fe668d4527bfc374618f425ae92724a10803c92fe",
+    "step": "approve",
+    "tokenAddress": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+    "timestamp": 1797149197859
+  },
+  {
+    "at": "2026-12-13T08:06:54.308Z",
+    "role": "custody",
+    "kind": "sdk:shield:submitted",
+    "type": "shield:submitted",
+    "txHash": "0xb7c5869227f97a61110531e4198cf85c1909988e18f34d0b1dc4884432e2340b",
+    "shieldPath": "approveAndWrap",
+    "tokenAddress": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+    "timestamp": 1797149214308
+  },
+  {
+    "at": "2026-12-13T08:07:02.580Z",
+    "role": "custody",
+    "kind": "tx:shield",
+    "txHash": "0xb7c5869227f97a61110531e4198cf85c1909988e18f34d0b1dc4884432e2340b",
+    "from": "0x552833e25d461C7acbA395f3f091d6081E929700",
+    "amount": "10000000"
+  },
+  {
+    "at": "2026-12-13T08:07:02.676Z",
+    "role": "custody",
+    "kind": "sdk:decrypt:start",
+    "type": "decrypt:start",
+    "encryptedValues": [
+      "0xb175fa23e6daddbdd2ad61c66303d5a49dc35b61ffff0000000000aa36a70500"
+    ],
+    "timestamp": 1797149222676
+  },
+  {
+    "at": "2026-12-13T08:07:07.444Z",
+    "role": "custody",
+    "kind": "sdk:decrypt:end",
+    "type": "decrypt:end",
+    "durationMs": 4768,
+    "encryptedValues": [
+      "0xb175fa23e6daddbdd2ad61c66303d5a49dc35b61ffff0000000000aa36a70500"
+    ],
+    "result": {
+      "0xb175fa23e6daddbdd2ad61c66303d5a49dc35b61ffff0000000000aa36a70500": "10000000"
+    },
+    "timestamp": 1797149227444
+  },
+  {
+    "at": "2026-12-13T08:07:08.236Z",
+    "role": "custody",
+    "kind": "sdk:encrypt:start",
+    "type": "encrypt:start",
+    "tokenAddress": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+    "timestamp": 1797149228236
+  },
+  {
+    "at": "2026-12-13T08:07:14.774Z",
+    "role": "custody",
+    "kind": "sdk:encrypt:end",
+    "type": "encrypt:end",
+    "durationMs": 6538,
+    "tokenAddress": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+    "timestamp": 1797149234774
+  },
+  {
+    "at": "2026-12-13T08:07:14.887Z",
+    "role": "custody",
+    "kind": "sdk:vault:submitted",
+    "type": "vault:submitted",
+    "txHash": "0x11004ab8c74dba37d4cbb5071e3b836643decd580e8aa95f0b2f455a2c7cbf00",
+    "vaultOperation": "join",
+    "tokenAddress": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+    "timestamp": 1797149234887
+  },
+  {
+    "at": "2026-12-13T08:07:39.377Z",
+    "role": "custody",
+    "kind": "deposit",
+    "from": "0x552833e25d461C7acbA395f3f091d6081E929700",
+    "amount": "10000000",
+    "txHashes": [
+      "0x11004ab8c74dba37d4cbb5071e3b836643decd580e8aa95f0b2f455a2c7cbf00"
+    ],
+    "batch": {
+      "vaultId": "gauntlet-usdc-frontier-v2",
+      "chainId": 11155111,
+      "batcher": "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+      "batchId": "683"
+    }
+  },
+  {
+    "at": "2026-12-13T08:08:38.654Z",
+    "role": "custody",
+    "kind": "permit:typedData",
+    "typedData": {
+      "domain": {
+        "name": "Decryption",
+        "version": "1",
+        "verifyingContract": "0x5D8BD78e2ea6bbE41f26dFe9fdaEAa349e077478",
+        "chainId": 11155111
+      },
+      "message": {
+        "publicKey": "0x0300000000000000302e35000000000300000000000000302e311300000000000000556e69666965645075626c6963456e634b65790000000000000000200300000000000044c6c834f706a82c5d1afc733852a5489337be813d042975bc2a028358a981220be5583caba8823aa30ba92352f57063840c432c9a239b2451d8d0be702535448c8b74f6992d33318033266cdc57de39261b7952c5d670d1f737fb381c7f418432010b3c24c29a61a9a639ce70913c6678553d14b112f8185451c6f62a2722567cbf9c9184498fce0a4d27597d15199af67bb2161701b36503642913d3231d5b6b73a98c2565b4484ca41f0a325696d30d2ff437f0ea7d18b27ab9701075a7b23dd80521aabd7bf8cf963069629653b4b6c6aea202ef4810c25425b7a54c347779001a5944130b8451a83fe8b98fa9cfc6ca8a72fc7b25a27873924195d841a901b0dc25802a895991ea64c51987937632b359be3ee045d8e58838c81889c62edcb73250e12975b4c0e95723559994288394cef257bf907c400043ca8530f0e869479acbaf0646ff309c79529e31f019e3990ef9304659138666815b5107a12995345e2a9ce7e34358520e48890b451b9f71d0a63841bbb010c7f2870679e3463811b0ef79725a725d5ff62b02e396c386757a1a77c7999a46d6c5fadc9644e9c31d688d5652ce352a73be64a3c56248805718ece71ae17988f1d881e01340169c84997850e2e477d3c89385028b530604c61878dd5c493f717576711fbe243efb3ca69d0b3957d0958620035d891506f55767505925149b8a6771f085486398c1e3d23f7e943307960aee2c4e98d27dd8f308628bcadcac980e7b30abfb7abe3088d96b7d1442abd93704741011dddb5294062295256f6a32cb6d2007bb5c442a69b5bf1a5b09419a4d44a457f6144218441b293734584097eb1d0b429f3160a801594997c715b58706898597a4d369e5ea6411a8908f7602b977a7856a55e0e1bf42091a893912545020cabb841834711bc2bdbbd696df756ea1dc770886c3f5324cefc43270e99d611242ff549c0cc7a816271dd793110b8b23d4da93d1001bdee0b54256c8607c8086b46ed5138939a78fdea9bcf850b223e7533e814070ca7650f27f15faaaac013bd7b288018b1aa75615457621557ca48261516133369a3c0c0ff7991a254779458598476039d1e25fcd5f0f9a7bf97340421db949b6",
+        "contractAddresses": [
+          "0x3bF788Df17883354e36ce484666AEDF480eC830E"
+        ],
+        "startTimestamp": "1797149318",
+        "durationDays": "30",
+        "extraData": "0x010700000000000000000000000000000000000000000000000000000000000001"
+      },
+      "primaryType": "UserDecryptRequestVerification",
+      "types": {
+        "EIP712Domain": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "name": "chainId",
+            "type": "uint256"
+          },
+          {
+            "name": "verifyingContract",
+            "type": "address"
+          }
+        ],
+        "UserDecryptRequestVerification": [
+          {
+            "name": "publicKey",
+            "type": "bytes"
+          },
+          {
+            "name": "contractAddresses",
+            "type": "address[]"
+          },
+          {
+            "name": "startTimestamp",
+            "type": "uint256"
+          },
+          {
+            "name": "durationDays",
+            "type": "uint256"
+          },
+          {
+            "name": "extraData",
+            "type": "bytes"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-13T08:08:38.664Z",
+    "role": "custody",
+    "kind": "sdk:decrypt:start",
+    "type": "decrypt:start",
+    "encryptedValues": [
+      "0xf01ba31d6b5e80717174a1ca0bc8da8e642a53aeadff0000000000aa36a70500"
+    ],
+    "timestamp": 1797149318664
+  },
+  {
+    "at": "2026-12-13T08:08:41.315Z",
+    "role": "custody",
+    "kind": "sdk:decrypt:end",
+    "type": "decrypt:end",
+    "durationMs": 2651,
+    "encryptedValues": [
+      "0xf01ba31d6b5e80717174a1ca0bc8da8e642a53aeadff0000000000aa36a70500"
+    ],
+    "result": {
+      "0xf01ba31d6b5e80717174a1ca0bc8da8e642a53aeadff0000000000aa36a70500": "10000000"
+    },
+    "timestamp": 1797149321315
+  },
+  {
+    "at": "2026-12-13T08:08:41.315Z",
+    "role": "custody",
+    "kind": "position",
+    "account": "0x552833e25d461C7acbA395f3f091d6081E929700",
+    "batch": {
+      "batcher": "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+      "chainId": 11155111,
+      "batchId": "683"
+    },
+    "handle": "0xf01ba31d6b5e80717174a1ca0bc8da8e642a53aeadff0000000000aa36a70500",
+    "clear": "10000000"
+  },
+  {
+    "at": "2026-12-13T08:32:40.005Z",
+    "role": "custody",
+    "kind": "batch:tx",
+    "batch": {
+      "batcher": "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+      "chainId": 11155111,
+      "batchId": "683"
+    },
+    "event": "dispatched",
+    "txHash": "0x59f73db6aa48747454bdb236687e04494d88eaea73f3f21c6a26f04e8a8e2343",
+    "from": "0xa90b53dd02b09eb978764ac136a6c59326bf78b7",
+    "blockNumber": "12327880"
+  },
+  {
+    "at": "2026-12-13T08:32:40.008Z",
+    "role": "custody",
+    "kind": "batch:tx",
+    "batch": {
+      "batcher": "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+      "chainId": 11155111,
+      "batchId": "683"
+    },
+    "event": "finalized",
+    "txHash": "0xad12c199f8f5927232d4464b3f6bfa9e79f57414995194eabfc5d40a203421fd",
+    "from": "0x974b27af6914f9a5976c777d840ff5f406f3f828",
+    "blockNumber": "12327890",
+    "exchangeRate": "1000000000000",
+    "assets": "10000000",
+    "shares": "10000000000000000000"
+  },
+  {
+    "at": "2026-12-13T08:32:40.009Z",
+    "role": "custody",
+    "kind": "batch:tx",
+    "batch": {
+      "batcher": "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+      "chainId": 11155111,
+      "batchId": "683"
+    },
+    "event": "claimed",
+    "txHash": "0x584e38cee23db051879215cd0bd28f3ec5092c8d1966f5125d90c65f0212b436",
+    "from": "0x974b27af6914f9a5976c777d840ff5f406f3f828",
+    "blockNumber": "12327900",
+    "account": "0x552833e25d461C7acbA395f3f091d6081E929700",
+    "handle": "0x7e748d10a879ff22e3bf9763e352d77dcc954a317dff0000000000aa36a70500"
+  },
+  {
+    "at": "2026-12-13T08:32:40.358Z",
+    "role": "custody",
+    "kind": "permit:typedData",
+    "typedData": {
+      "domain": {
+        "name": "Decryption",
+        "version": "1",
+        "verifyingContract": "0x5D8BD78e2ea6bbE41f26dFe9fdaEAa349e077478",
+        "chainId": 11155111
+      },
+      "message": {
+        "publicKey": "0x0300000000000000302e35000000000300000000000000302e311300000000000000556e69666965645075626c6963456e634b657900000000000000002003000000000000849a9b45b3b010250a96879d5a37380ebc7f768071add1069d34b430127739dc1f4e71c6e82a7df3a9152ffb7e5e32cdc729bae8b4446e5298c7f49365451489b26f0e78822fa9b2fd163177c40f13d773beb97879983f19b16e1818564e80b79438a5e7964d76dca6e23427d1a0732cc4b2d7d51fc13a80fc3b361712c88fc115a64b0ec6dcc449b2a996903950f717923a806e522977d590d632b952233766919954a0b2d2f78f25427dc190a70494424fa3b3b2219dec627136b8046f8455778b700167a22fb98a7abb68065c337ab84e44d55e217175681c6a3aa516a6664012fbac7e8a685ec108e7f29e8ac3c1b7e52ec06649b18ab03487aa3cb23552390e864c6c066707ee6ba218609ae5ebc067643c55bbbc04c0b86a4b8d90985db52c613e99055e0477f54082ce119d6cd0797090cc4ea732e648335e93a6ca86074a4720fba5817502c3aafb049acc9800d2cd52092885f4c316057defb477695b8c33e276a62264706c6976da4bb1b3affce30f85b17dea15a61952b116b75283fca5754b8a638311a4a94fe831b9e3f821dcba31513096621ac477c76c353b38f76658ed571dd061b8a9665965a0a7b153929d066c01f78d9bdb7c04b16eb079680b8c9187320ac2f7c794252a9051954b4964e6e2085d969f9c928b2c75a5679083afec5263c9ca07db88eeba043416c5ed5c188a67b2f3ab551ebba40bd6498be94fd6e79c79c6ad837547880369d632c26e97908b828f8e3870f31174c6063253d28c3c9987af880e62ecc6bb56c54544bd0e02cd02391095ea509068cb7c25c6ff553b4d09b56a393751847750065fdf36018d1b8cebf80b5551580fe79ecdeb715a41bfe0b0bd41fab3a8989377400ed443a4659c57be34b4aafc4611f2c132c7a236da47e7e2723eba81b1cb54c2d3ba53189227724c66fcc709c35717141f0d3607b69314bcbcb44e125c74c50b2df5bf3f57c368dcbf80e959b66672f941c3570764f4f35867b56ce990c3053c56dc9b54bdaa1981a5826ee87cb0da93c4156cfc36bb0823b85795a2891a8cc68a6cf6124e6ea1cf2007979b0c704ae68f9f6c016f38e0debd9594aae0a25917ab8ad444147d3b05ed3d9fb08d6b",
+        "contractAddresses": [
+          "0x16F928eb87505eDD08554aa8B28c30f46F7B0c66",
+          "0x348c6057d679C5F6Fab034d38872E40394B06849",
+          "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+          "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        ],
+        "startTimestamp": "1797150760",
+        "durationDays": "30",
+        "extraData": "0x010700000000000000000000000000000000000000000000000000000000000001"
+      },
+      "primaryType": "UserDecryptRequestVerification",
+      "types": {
+        "EIP712Domain": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "name": "chainId",
+            "type": "uint256"
+          },
+          {
+            "name": "verifyingContract",
+            "type": "address"
+          }
+        ],
+        "UserDecryptRequestVerification": [
+          {
+            "name": "publicKey",
+            "type": "bytes"
+          },
+          {
+            "name": "contractAddresses",
+            "type": "address[]"
+          },
+          {
+            "name": "startTimestamp",
+            "type": "uint256"
+          },
+          {
+            "name": "durationDays",
+            "type": "uint256"
+          },
+          {
+            "name": "extraData",
+            "type": "bytes"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-13T08:32:40.464Z",
+    "role": "custody",
+    "kind": "sdk:decrypt:start",
+    "type": "decrypt:start",
+    "encryptedValues": [
+      "0x37a92eb767864497c957d201b85280afa97b468033ff0000000000aa36a70500"
+    ],
+    "timestamp": 1797150760464
+  },
+  {
+    "at": "2026-12-13T08:32:43.086Z",
+    "role": "custody",
+    "kind": "sdk:decrypt:end",
+    "type": "decrypt:end",
+    "durationMs": 2622,
+    "encryptedValues": [
+      "0x37a92eb767864497c957d201b85280afa97b468033ff0000000000aa36a70500"
+    ],
+    "result": {
+      "0x37a92eb767864497c957d201b85280afa97b468033ff0000000000aa36a70500": "10000000"
+    },
+    "timestamp": 1797150763086
+  },
+  {
+    "at": "2026-12-13T08:32:43.087Z",
+    "role": "custody",
+    "kind": "shares",
+    "account": "0x552833e25d461C7acbA395f3f091d6081E929700",
+    "handle": "0x37a92eb767864497c957d201b85280afa97b468033ff0000000000aa36a70500",
+    "clear": "10000000",
+    "contract": "0x16F928eb87505eDD08554aa8B28c30f46F7B0c66"
+  }
+]
