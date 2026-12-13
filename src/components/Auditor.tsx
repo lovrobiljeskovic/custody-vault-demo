@@ -2,7 +2,7 @@
 
 import { useZamaSDK } from "@zama-fhe/react-sdk";
 import { useVaultClient } from "@zama-fhe/react-sdk/vaults";
-import { isEncryptedValueZero } from "@zama-fhe/sdk";
+import { isEncryptedValueZero, SigningRejectedError } from "@zama-fhe/sdk";
 import { isAddress, type Address, type Hex } from "viem";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { batchOf, isPaidOut, runStore, type RunEntry } from "@/lib/recorder";
@@ -40,6 +40,8 @@ export function Auditor({ viewer, entries }: { viewer: Viewer; entries: RunEntry
         await sdk.permits.grantDelegationPermit(custody, AUDIT_CONTRACTS);
       }
     } catch (error) {
+      // Declining the signature in the wallet is not a refusal by the access list, so it is not recorded as one.
+      if (error instanceof SigningRejectedError) throw error;
       permitError = error;
     }
     at(2);
@@ -83,9 +85,10 @@ export function Auditor({ viewer, entries }: { viewer: Viewer; entries: RunEntry
         {results.length > 0 && (
           <ul className="grid gap-3 border-t pt-4">
             {results.map((e) => (
-              <li key={e.at} className="flex flex-wrap items-center justify-between gap-3">
+              <li key={`${e.at}:${String(e.handle)}`} className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <strong>Custody {String(e.label)}</strong>
+                  <span className="ml-2 text-sm text-muted-foreground tabular-nums">read at {e.at.slice(11, 19)} UTC</span>
                   {e.kind === "denied:read" && <p className="text-sm wrap-break-word text-destructive">Refused: {String(e.error)}</p>}
                 </div>
                 <Value

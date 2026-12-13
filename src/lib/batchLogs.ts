@@ -18,6 +18,8 @@ export interface BatchTx {
   txHash: Hex;
   from: Address;
   blockNumber: bigint;
+  /** Block time, so a step recorded late still shows when it happened on-chain. */
+  at: string;
   assets?: bigint;
   shares?: bigint;
   exchangeRate?: bigint;
@@ -48,11 +50,13 @@ export async function readBatchTxs(
   for (const log of logs) {
     if (log.eventName === "Claimed" && !sameAddress(log.args.account, account)) continue;
     const receipt = await client.getTransactionReceipt({ hash: log.transactionHash });
+    const block = await client.getBlock({ blockNumber: log.blockNumber });
     const tx: BatchTx = {
       event: NAMES[log.eventName],
       txHash: log.transactionHash,
       from: receipt.from,
       blockNumber: log.blockNumber,
+      at: new Date(Number(block.timestamp) * 1000).toISOString(),
     };
     if (log.eventName === "Claimed") {
       tx.account = log.args.account;

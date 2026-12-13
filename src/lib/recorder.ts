@@ -43,7 +43,10 @@ function load(): RunEntry[] {
   if (typeof window === "undefined") return EMPTY;
   if (!cache) {
     try {
-      cache = JSON.parse(localStorage.getItem(KEY) ?? "[]") as RunEntry[];
+      // A signature declined in the wallet was once recorded as a refused read. It is not one, so drop it.
+      cache = (JSON.parse(localStorage.getItem(KEY) ?? "[]") as RunEntry[]).filter(
+        (e) => !(e.kind === "denied:read" && String(e.error).startsWith("SigningRejectedError")),
+      );
     } catch {
       cache = [];
     }

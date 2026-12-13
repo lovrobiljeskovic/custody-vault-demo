@@ -1,0 +1,223 @@
+[
+  {
+    "at": "2026-12-13T13:50:41.810Z",
+    "role": "depositor2",
+    "kind": "tx:mint",
+    "txHash": "0x75570cd46232167335f61c7685e2bf4927413f2522d1b60b8c73475efb77b231",
+    "from": "0x8F8f35247122c088A3f32c2698C773BEf47478A9",
+    "amount": "15000000"
+  },
+  {
+    "at": "2026-12-13T13:50:42.169Z",
+    "role": "depositor2",
+    "kind": "sdk:approveUnderlying:submitted",
+    "type": "approveUnderlying:submitted",
+    "txHash": "0x3c1d03628dc14542eb23811c5dfe7b3c2e1fb692e2edfc3f3984ee88d2799f71",
+    "step": "approve",
+    "tokenAddress": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+    "timestamp": 1797169842169
+  },
+  {
+    "at": "2026-12-13T13:50:50.573Z",
+    "role": "depositor2",
+    "kind": "sdk:shield:submitted",
+    "type": "shield:submitted",
+    "txHash": "0xb65a26bd2d59cda17dd986802505e3ff110a2b2d49debdac64071ba94d6f80b2",
+    "shieldPath": "approveAndWrap",
+    "tokenAddress": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+    "timestamp": 1797169850573
+  },
+  {
+    "at": "2026-12-13T13:51:27.171Z",
+    "role": "depositor2",
+    "kind": "tx:shield",
+    "txHash": "0xb65a26bd2d59cda17dd986802505e3ff110a2b2d49debdac64071ba94d6f80b2",
+    "from": "0x8F8f35247122c088A3f32c2698C773BEf47478A9",
+    "amount": "15000000"
+  },
+  {
+    "at": "2026-12-13T13:51:27.279Z",
+    "role": "depositor2",
+    "kind": "sdk:decrypt:start",
+    "type": "decrypt:start",
+    "encryptedValues": [
+      "0xbd118d2d27d7a246ba6d9de8bf5ccad60f26f6a64eff0000000000aa36a70500"
+    ],
+    "timestamp": 1797169887279
+  },
+  {
+    "at": "2026-12-13T13:51:29.944Z",
+    "role": "depositor2",
+    "kind": "sdk:decrypt:end",
+    "type": "decrypt:end",
+    "durationMs": 2665,
+    "encryptedValues": [
+      "0xbd118d2d27d7a246ba6d9de8bf5ccad60f26f6a64eff0000000000aa36a70500"
+    ],
+    "result": {
+      "0xbd118d2d27d7a246ba6d9de8bf5ccad60f26f6a64eff0000000000aa36a70500": "15000000"
+    },
+    "timestamp": 1797169889944
+  },
+  {
+    "at": "2026-12-13T13:51:30.707Z",
+    "role": "depositor2",
+    "kind": "sdk:encrypt:start",
+    "type": "encrypt:start",
+    "tokenAddress": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+    "timestamp": 1797169890707
+  },
+  {
+    "at": "2026-12-13T13:51:36.888Z",
+    "role": "depositor2",
+    "kind": "sdk:encrypt:end",
+    "type": "encrypt:end",
+    "durationMs": 6181,
+    "tokenAddress": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+    "timestamp": 1797169896888
+  },
+  {
+    "at": "2026-12-13T13:51:36.981Z",
+    "role": "depositor2",
+    "kind": "sdk:vault:submitted",
+    "type": "vault:submitted",
+    "txHash": "0x9a86fdd37a31734749d51d89f9f019ff78abe5e88c0c6c0a3076b95155dab2fc",
+    "vaultOperation": "join",
+    "tokenAddress": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+    "timestamp": 1797169896981
+  },
+  {
+    "at": "2026-12-13T13:51:49.415Z",
+    "role": "depositor2",
+    "kind": "deposit",
+    "from": "0x8F8f35247122c088A3f32c2698C773BEf47478A9",
+    "amount": "15000000",
+    "txHashes": [
+      "0x9a86fdd37a31734749d51d89f9f019ff78abe5e88c0c6c0a3076b95155dab2fc"
+    ],
+    "batch": {
+      "vaultId": "gauntlet-usdc-frontier-v2",
+      "chainId": 11155111,
+      "batcher": "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+      "batchId": "689"
+    }
+  },
+  {
+    "at": "2026-12-13T13:51:49.726Z",
+    "role": "depositor2",
+    "kind": "sdk:decrypt:start",
+    "type": "decrypt:start",
+    "encryptedValues": [
+      "0xd3aef114a875d0d03c6fdeb007863837f4fb73255dff0000000000aa36a70500"
+    ],
+    "timestamp": 1797169909726
+  },
+  {
+    "at": "2026-12-13T13:51:56.212Z",
+    "role": "depositor2",
+    "kind": "sdk:decrypt:end",
+    "type": "decrypt:end",
+    "durationMs": 6486,
+    "encryptedValues": [
+      "0xd3aef114a875d0d03c6fdeb007863837f4fb73255dff0000000000aa36a70500"
+    ],
+    "result": {
+      "0xd3aef114a875d0d03c6fdeb007863837f4fb73255dff0000000000aa36a70500": "15000000"
+    },
+    "timestamp": 1797169916212
+  },
+  {
+    "at": "2026-12-13T13:51:56.212Z",
+    "role": "depositor2",
+    "kind": "position",
+    "account": "0x8F8f35247122c088A3f32c2698C773BEf47478A9",
+    "batch": {
+      "vaultId": "gauntlet-usdc-frontier-v2",
+      "chainId": 11155111,
+      "batcher": "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+      "batchId": "689"
+    },
+    "handle": "0xd3aef114a875d0d03c6fdeb007863837f4fb73255dff0000000000aa36a70500",
+    "clear": "15000000"
+  },
+  {
+    "at": "2026-12-13T14:23:33.271Z",
+    "role": "depositor2",
+    "kind": "batch:tx",
+    "batch": {
+      "batcher": "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+      "chainId": 11155111,
+      "batchId": "689"
+    },
+    "event": "dispatched",
+    "txHash": "0xc10a75759325ad109ee9bf6d2bfb54b794ed65385179d7cd69d61907a54952da",
+    "from": "0xa90b53dd02b09eb978764ac136a6c59326bf78b7",
+    "blockNumber": "12329587"
+  },
+  {
+    "at": "2026-12-13T14:25:33.650Z",
+    "role": "depositor2",
+    "kind": "batch:tx",
+    "batch": {
+      "batcher": "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+      "chainId": 11155111,
+      "batchId": "689"
+    },
+    "event": "finalized",
+    "txHash": "0x722eb51ab1b2b4d848162859e9894f7418f6ffe8f4db14e7adaf3107a0d47875",
+    "from": "0x974b27af6914f9a5976c777d840ff5f406f3f828",
+    "blockNumber": "12329597",
+    "exchangeRate": "1000000000000",
+    "assets": "55000000",
+    "shares": "55000000000000000000"
+  },
+  {
+    "at": "2026-12-13T14:27:34.112Z",
+    "role": "depositor2",
+    "kind": "batch:tx",
+    "batch": {
+      "batcher": "0x3bF788Df17883354e36ce484666AEDF480eC830E",
+      "chainId": 11155111,
+      "batchId": "689"
+    },
+    "event": "claimed",
+    "txHash": "0xc5049133d4ba5ba1e5f7ed4a73f7f7e351b2983a42afd631b5572a3dc6ef7c55",
+    "from": "0xa90b53dd02b09eb978764ac136a6c59326bf78b7",
+    "blockNumber": "12329608",
+    "account": "0x8F8f35247122c088A3f32c2698C773BEf47478A9",
+    "handle": "0x4fc88be231a2b00ff32f85aade86ca9b231459ab31ff0000000000aa36a70500"
+  },
+  {
+    "at": "2026-12-13T14:27:34.571Z",
+    "role": "depositor2",
+    "kind": "sdk:decrypt:start",
+    "type": "decrypt:start",
+    "encryptedValues": [
+      "0x6f25d74f966aaed772ab803c9ec19f7eab5253462cff0000000000aa36a70500"
+    ],
+    "timestamp": 1797172054571
+  },
+  {
+    "at": "2026-12-13T14:27:37.201Z",
+    "role": "depositor2",
+    "kind": "sdk:decrypt:end",
+    "type": "decrypt:end",
+    "durationMs": 2630,
+    "encryptedValues": [
+      "0x6f25d74f966aaed772ab803c9ec19f7eab5253462cff0000000000aa36a70500"
+    ],
+    "result": {
+      "0x6f25d74f966aaed772ab803c9ec19f7eab5253462cff0000000000aa36a70500": "15000000"
+    },
+    "timestamp": 1797172057201
+  },
+  {
+    "at": "2026-12-13T14:27:37.201Z",
+    "role": "depositor2",
+    "kind": "shares",
+    "account": "0x8F8f35247122c088A3f32c2698C773BEf47478A9",
+    "contract": "0x16F928eb87505eDD08554aa8B28c30f46F7B0c66",
+    "handle": "0x6f25d74f966aaed772ab803c9ec19f7eab5253462cff0000000000aa36a70500",
+    "clear": "15000000"
+  }
+]

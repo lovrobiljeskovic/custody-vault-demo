@@ -59,6 +59,10 @@ export function useDeskActions(account: Address, entries: RunEntry[]) {
       at(0, hash);
       await publicClient.waitForTransactionReceipt({ hash });
       runStore.add("tx:mint", { txHash: hash, from: account, amount: amount - held });
+      // A load-balanced RPC node can still be a block behind the receipt, and the shield's balance check then fails.
+      for (let i = 0; i < 6 && (await publicClient.readContract(balanceOfContract(USDC, account))) < amount; i++) {
+        await new Promise((resolve) => setTimeout(resolve, 2_000));
+      }
     }
     at(2);
     const { txHash } = await cusdc().shield(amount, {

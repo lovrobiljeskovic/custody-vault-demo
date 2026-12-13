@@ -48,9 +48,16 @@ test("the diagram gets both depositors and a total that differs from either", ()
   assert.equal(steps.filter((s) => s.title.includes("finalized")).length, 1);
 });
 
-test("the real recording builds a timeline that ends with the shares decrypted", () => {
+test("the real recording is a full round trip in which the public total hides the custody deposit", () => {
   const run = buildRun(JSON.parse(readFileSync(new URL("../../recording/run.json", import.meta.url), "utf8")));
-  assert.ok(run.steps.length >= 7);
   assert.ok(run.steps.every((s) => !s.sender.address || s.txHash), "every on-chain step has a transaction");
-  assert.equal(run.batch?.total?.clear, "10000000");
+  assert.deepEqual(run.batch?.depositors.map((d) => d.role), ["custody", "depositor2"]);
+  assert.equal(run.batch?.total?.clear, "55000000");
+  assert.equal(run.batch?.depositors[0]?.position.clear, "40000000");
+  for (const title of ["Join redeem batch", "Auditor reads", "is refused", "Unshield"]) {
+    assert.ok(run.steps.some((s) => s.title.includes(title)), `has a step: ${title}`);
+  }
+  // Public sees no individual amount: only shield, mint and unshield amounts and the batch totals.
+  const publicLabels = new Set(run.steps.flatMap((s) => s.values).filter((v) => canRead(v, "public")).map((v) => v.label));
+  assert.deepEqual([...publicLabels].sort(), ["Batch total", "Minted", "Shielded", "Unshielded"]);
 });

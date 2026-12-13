@@ -18,6 +18,8 @@ function Arrow() {
 export function BatchDiagram(props: { batch: NonNullable<Run["batch"]>; viewer: Viewer; finalized: boolean; shown?: number }) {
   const { batch, viewer, finalized, shown } = props;
   const sealedTotal: Val = { label: "Batch total", unit: "cUSDC", readers: [] };
+  // A total that differs from the one recorded deposit means other depositors joined from elsewhere.
+  const unrecorded = batch.depositors.length === 1 && finalized && batch.total !== undefined && batch.total.clear !== batch.depositors[0]!.position.clear;
   return (
     <Card>
       <CardContent className="grid gap-4">
@@ -46,7 +48,9 @@ export function BatchDiagram(props: { batch: NonNullable<Run["batch"]>; viewer: 
           </div>
         </div>
         <p className="max-w-2xl text-sm text-muted-foreground">
-          {batch.depositors.length === 1
+          {unrecorded
+            ? "Only one depositor is in this recording, but the public total is not their deposit, so others joined the same batch. Import their recording to show them here."
+            : batch.depositors.length === 1
             ? "This batch has a single depositor, so once the total is revealed it equals their deposit. Batching only hides amounts when several depositors share a batch."
             : "The vault only ever learns the total. With several depositors in the batch, the total does not reveal any single deposit."}
         </p>

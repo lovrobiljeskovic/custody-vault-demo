@@ -29,6 +29,8 @@ export function Timeline({ steps, viewer, current }: { steps: Step[]; viewer: Vi
               <TableCell className="whitespace-normal">
                 <div className="grid justify-items-start gap-1.5">
                 <span className="font-semibold">{step.title}</span>
+                {/* UTC, as Etherscan shows it, and the same on the server and in the browser. */}
+                <span className="text-xs text-muted-foreground tabular-nums">{step.at.slice(11, 19)} UTC</span>
                 {step.values.map((val) => (
                   <span key={val.label}>
                     {val.label}: <Value val={val} viewer={viewer} txHash={step.txHash} shown={steps.length} />

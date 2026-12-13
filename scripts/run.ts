@@ -49,7 +49,8 @@ function accountFor(r: keyof typeof KEYS) {
 const usdc = (v: bigint) => `${formatUnits(v, DECIMALS)} USDC`;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-const runFile = `${root}recording/run.json`;
+// RUN_FILE keeps a second depositor's run out of the committed recording until it is merged in the app.
+const runFile = `${root}recording/${process.env.RUN_FILE ?? "run.json"}`;
 function record(kind: string, data: Record<string, unknown> = {}) {
   const entry: RunEntry = { at: new Date().toISOString(), role, kind, ...data };
   mkdirSync(`${root}recording`, { recursive: true });
@@ -81,10 +82,11 @@ async function check() {
     ]);
     console.log(`${r.padEnd(10)} ${address}  ${formatEther(eth)} ETH  ${usdc(erc20)}${r === role ? "  (acting)" : ""}`);
   }
-  const [open] = await vaults.readOpenBatches(vault, "deposit");
-  if (open) {
+  for (const side of ["deposit", "redeem"] as const) {
+    const [open] = await vaults.readOpenBatches(vault, side);
+    if (!open) continue;
     const waitMin = (Number(open.dispatchableAt - open.observedAt) / 60).toFixed(1);
-    console.log(`Open deposit batch ${open.batchId}: dispatchable in ${waitMin} min, paused=${open.paused}`);
+    console.log(`Open ${side} batch ${open.batchId}: dispatchable in ${waitMin} min, paused=${open.paused}`);
   }
 }
 

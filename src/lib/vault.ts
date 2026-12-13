@@ -36,8 +36,16 @@ export async function readPosition(sdk: ZamaSDK, vaults: VaultClient, batch: Bat
     handle = (await vaults.readBatch(batch, account)).deposit;
   }
   if (!handle || isEncryptedValueZero(handle)) throw new Error("Joined, but the position could not be read back yet.");
-  const clear = (await sdk.decryption.decryptValues([{ contractAddress: batch.batcher, encryptedValue: handle }]))[handle];
-  return { handle, clear };
+  // The same lag hits the SDK's access-list check, which then refuses a value this account may read.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const clear = (await sdk.decryption.decryptValues([{ contractAddress: batch.batcher, encryptedValue: handle }]))[handle];
+      return { handle, clear };
+    } catch (error) {
+      if (attempt >= 2) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 5_000));
+    }
+  }
 }
 
 export const txUrl = (hash: string) => `https://sepolia.etherscan.io/tx/${hash}`;

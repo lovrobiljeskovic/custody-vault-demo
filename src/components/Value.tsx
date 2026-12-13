@@ -46,19 +46,19 @@ export function Legend() {
   return (
     <ul className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-muted-foreground">
       <li className="flex items-center gap-2">
-        <Badge className={PUBLIC}>12.5 USDC</Badge> Public: anyone reading the chain sees it.
+        <Badge className={PUBLIC}>Amount</Badge> Public: anyone reading the chain sees it.
       </li>
       <li className="flex items-center gap-2">
         <Badge className={SEALED}>
           <Lock aria-hidden="true" />
-          0x3f1c…a9d2
+          0x… handle
         </Badge>
         Encrypted: the chain holds only this handle.
       </li>
       <li className="flex items-center gap-2">
         <Badge className={OPENED}>
           <LockOpen aria-hidden="true" />
-          12.5 cUSDC
+          Amount
         </Badge>
         Encrypted, and decrypted for the current viewer.
       </li>
