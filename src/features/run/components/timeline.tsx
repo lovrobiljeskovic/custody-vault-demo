@@ -1,8 +1,10 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { Step, Viewer } from "@/lib/steps";
-import { addressUrl, txUrl } from "@/lib/vault";
-import { cn, short } from "@/lib/utils";
-import { Value } from "./Value";
+import type { Step } from "@/features/run/utils/steps";
+import type { Viewer } from "@/utils/visibility";
+import { addressUrl, txUrl } from "@/config/contracts";
+import { cn } from "@/lib/utils";
+import { short } from "@/utils/format";
+import { Value } from "@/components/value";
 
 const LINK = "block font-mono text-xs text-sealed underline";
 

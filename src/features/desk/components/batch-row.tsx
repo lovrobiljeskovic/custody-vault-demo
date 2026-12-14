@@ -6,10 +6,10 @@ import type { BatchRef } from "@zama-fhe/sdk/vaults";
 import { formatUnits, type Address, type Hex } from "viem";
 import { usePublicClient } from "wagmi";
 import { Button } from "@/components/ui/button";
-import { readBatchTxs } from "@/lib/batchLogs";
-import { runStore } from "@/lib/recorder";
-import { errorText, sameAddress } from "@/lib/utils";
-import { SEPOLIA_ID } from "@/lib/vault";
+import { readBatchTxs } from "@/features/desk/api/batch-logs";
+import { runStore } from "@/stores/run-store";
+import { errorText, sameAddress } from "@/utils/format";
+import { SEPOLIA_ID } from "@/config/contracts";
 
 const STATUS = {
   pending: "Queued",

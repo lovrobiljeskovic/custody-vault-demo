@@ -8,11 +8,13 @@ import { balanceOfContract } from "@zama-fhe/sdk";
 import type { BatchRef } from "@zama-fhe/sdk/vaults";
 import { isAddress, parseAbi, parseUnits, type Address, type Hex } from "viem";
 import { usePublicClient, useReadContract, useWriteContract } from "wagmi";
-import { batchOf, hasPosition, isPaidOut, runStore, type RunEntry } from "@/lib/recorder";
-import type { Val, Viewer } from "@/lib/steps";
-import { sameAddress } from "@/lib/utils";
-import { AUDIT_CONTRACTS, CSHARE, CUSDC, DECIMALS, PERMIT_CONTRACTS, readBalance, readPosition, SEPOLIA_ID, USDC, vault } from "@/lib/vault";
-import type { Progress } from "./ActionForm";
+import { batchOf, hasPosition, isPaidOut, type RunEntry } from "@/utils/recording";
+import { runStore } from "@/stores/run-store";
+import type { Val, Viewer } from "@/utils/visibility";
+import { sameAddress } from "@/utils/format";
+import { AUDIT_CONTRACTS, CSHARE, CUSDC, DECIMALS, PERMIT_CONTRACTS, SEPOLIA_ID, USDC, vault } from "@/config/contracts";
+import { readBalance, readPosition } from "@/features/desk/api/read-vault";
+import type { Progress } from "@/components/action-form";
 
 const MINT_ABI = parseAbi(["function mint(address account, uint256 amount)"]);
 

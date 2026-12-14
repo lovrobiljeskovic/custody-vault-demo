@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import type { RunEntry } from "./recorder.ts";
-import { buildRun, canRead, depositStory, type Viewer } from "./steps.ts";
+import type { RunEntry } from "../../../utils/recording.ts";
+import { buildRun, depositStory } from "./steps.ts";
+import { canRead, type Viewer } from "../../../utils/visibility.ts";
 
 const batch = { batcher: "0xBa7c", batchId: "7", chainId: 1 };
 const at = (n: number) => `2026-01-01T00:00:${String(n).padStart(2, "0")}Z`;
@@ -49,7 +50,7 @@ test("the diagram gets both depositors and a total that differs from either", ()
 });
 
 test("the real recording is a full round trip in which the public total hides the custody deposit", () => {
-  const run = buildRun(JSON.parse(readFileSync(new URL("../../recording/run.json", import.meta.url), "utf8")));
+  const run = buildRun(JSON.parse(readFileSync(new URL("../../../../recording/run.json", import.meta.url), "utf8")));
   assert.ok(run.steps.every((s) => !s.sender.address || s.txHash), "every on-chain step has a transaction");
   assert.deepEqual(run.batch?.depositors.map((d) => d.role), ["custody", "depositor2"]);
   assert.equal(run.batch?.total?.clear, "55000000");
@@ -94,7 +95,7 @@ test("a step made of several transactions links every one of them", () => {
 });
 
 test("the deposit view keeps only the steps of the custody deposit, and the auditor still gains access at the delegation", () => {
-  const all: RunEntry[] = JSON.parse(readFileSync(new URL("../../recording/run.json", import.meta.url), "utf8"));
+  const all: RunEntry[] = JSON.parse(readFileSync(new URL("../../../../recording/run.json", import.meta.url), "utf8"));
   const run = buildRun(depositStory(all));
   assert.deepEqual(run.steps.map((s) => s.title), [
     "Mint test USDC",

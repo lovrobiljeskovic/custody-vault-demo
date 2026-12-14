@@ -5,12 +5,13 @@ import { useVaultClient } from "@zama-fhe/react-sdk/vaults";
 import { isEncryptedValueZero, SigningRejectedError } from "@zama-fhe/sdk";
 import { isAddress, type Address, type Hex } from "viem";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { batchOf, isPaidOut, runStore, type RunEntry } from "@/lib/recorder";
-import type { Viewer } from "@/lib/steps";
-import { errorText } from "@/lib/utils";
-import { AUDIT_CONTRACTS, CSHARE } from "@/lib/vault";
-import { ActionForm, type Progress } from "./ActionForm";
-import { Value } from "./Value";
+import { batchOf, isPaidOut, type RunEntry } from "@/utils/recording";
+import { runStore } from "@/stores/run-store";
+import type { Viewer } from "@/utils/visibility";
+import { errorText } from "@/utils/format";
+import { AUDIT_CONTRACTS, CSHARE } from "@/config/contracts";
+import { ActionForm, type Progress } from "@/components/action-form";
+import { Value } from "@/components/value";
 
 export function Auditor({ viewer, entries }: { viewer: Viewer; entries: RunEntry[] }) {
   const sdk = useZamaSDK();

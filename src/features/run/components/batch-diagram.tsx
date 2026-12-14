@@ -1,8 +1,10 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { VIEWERS, type Run, type Val, type Viewer } from "@/lib/steps";
-import { cn, short } from "@/lib/utils";
-import { Value } from "./Value";
+import { VIEWERS, type Val, type Viewer } from "@/utils/visibility";
+import { type Run } from "@/features/run/utils/steps";
+import { cn } from "@/lib/utils";
+import { short } from "@/utils/format";
+import { Value } from "@/components/value";
 
 const BOX = "grid flex-1 justify-items-start gap-1 rounded-lg border bg-background px-4 py-3";
 

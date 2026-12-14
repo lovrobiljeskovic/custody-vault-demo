@@ -4,14 +4,14 @@ import type { Address, Hex } from "viem";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { batchOf, type RunEntry } from "@/lib/recorder";
-import type { Viewer } from "@/lib/steps";
-import { errorText, sameAddress } from "@/lib/utils";
-import { CSHARE, CUSDC, PERMIT_CONTRACTS } from "@/lib/vault";
-import { ActionForm } from "./ActionForm";
-import { BatchRow } from "./BatchRow";
-import { useDeskActions } from "./useDeskActions";
-import { Value } from "./Value";
+import { batchOf, type RunEntry } from "@/utils/recording";
+import type { Viewer } from "@/utils/visibility";
+import { errorText, sameAddress } from "@/utils/format";
+import { CSHARE, CUSDC, PERMIT_CONTRACTS } from "@/config/contracts";
+import { ActionForm } from "@/components/action-form";
+import { BatchRow } from "./batch-row";
+import { useDeskActions } from "../hooks/use-desk-actions";
+import { Value } from "@/components/value";
 
 const JOIN_STEPS = (what: string) => [
   `Encrypt the ${what} in this browser, then confirm the join in your wallet`,

@@ -86,6 +86,25 @@ pnpm build
 | `DEPOSITOR2_PRIVATE_KEY` | script | Testnet account for `ROLE=depositor2`. |
 | `ROLE`, `AMOUNT`, `RUN_FILE` | script, optional | Which key, how much USDC, and which file under `recording/` to append to. |
 
+## Code layout
+
+`src` follows [bulletproof-react](https://github.com/alan2207/bulletproof-react): shared code at the top, one folder per feature, and the page composes the features. Features do not import each other.
+
+```
+src/
+  app/          page, layout, provider (wagmi, React Query, Zama)
+  features/
+    run/        the timeline: recording entries to steps, batch diagram
+    desk/       client portal: hooks/ (actions), api/ (chain and SDK reads), components/
+    audit/      auditor view: delegated decryption
+  components/   shared: ui/ (shadcn), value, action-form
+  config/       contract addresses and the vault definition
+  stores/       the browser's run store (localStorage)
+  utils/        recording entries, who-can-read rule, formatting
+  lib/          configured libraries: Zama SDK and wagmi config, cn
+scripts/run.ts  the same flow from Node, used to make the recording
+```
+
 ## Versions and addresses
 
 - **SDK:** `@zama-fhe/sdk` and `@zama-fhe/react-sdk` **3.9.2**, which is npm `latest` (checked 2026-12-13; the beta and alpha channels are not used).

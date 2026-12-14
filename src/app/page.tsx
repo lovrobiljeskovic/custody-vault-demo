@@ -3,21 +3,22 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useConnect, useConnection, useDisconnect, useSwitchChain } from "wagmi";
 import { injected } from "wagmi/connectors/injected";
-import { Auditor } from "@/components/Auditor";
-import { BatchDiagram } from "@/components/BatchDiagram";
-import { Desk } from "@/components/Desk";
-import { Timeline } from "@/components/Timeline";
+import { Auditor } from "@/features/audit/components/auditor";
+import { Desk } from "@/features/desk/components/desk";
+import { RunView } from "@/features/run/components/run-view";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Legend } from "@/components/Value";
-import { runStore, toJson, type RunEntry } from "@/lib/recorder";
-import { buildRun, depositStory, VIEWERS, type Run, type Viewer } from "@/lib/steps";
-import { short } from "@/lib/utils";
-import { SEPOLIA_ID } from "@/lib/vault";
+import { Legend } from "@/components/value";
+import { runStore } from "@/stores/run-store";
+import { toJson, type RunEntry } from "@/utils/recording";
+import { buildRun, depositStory } from "@/features/run/utils/steps";
+import { VIEWERS, type Viewer } from "@/utils/visibility";
+import { short } from "@/utils/format";
+import { SEPOLIA_ID } from "@/config/contracts";
 import recording from "../../recording/run.json";
 
 const recorded = buildRun(recording as RunEntry[]);
@@ -33,27 +34,6 @@ const ROLES: { value: Role; label: string }[] = [
   { value: "auditor", label: "Auditor" },
   { value: "depositor2", label: "Other depositor" },
 ];
-
-function RunView({ run, viewer, upTo }: { run: Run; viewer: Viewer; upTo?: number }) {
-  const shown = upTo ?? run.steps.length;
-  return (
-    <div className="grid grid-cols-1 gap-6">
-      {run.batch && (
-        <BatchDiagram
-          batch={run.batch}
-          viewer={viewer}
-          shown={shown}
-          finalized={run.batch.finalizedAt !== undefined && run.batch.finalizedAt < shown}
-        />
-      )}
-      <Timeline
-        steps={run.steps.slice(0, shown)}
-        viewer={viewer}
-        current={upTo === undefined ? undefined : shown - 1}
-      />
-    </div>
-  );
-}
 
 export default function Page() {
   const [viewer, setViewer] = useState<Viewer>("public");

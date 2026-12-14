@@ -25,9 +25,10 @@ import { sepolia } from "@zama-fhe/sdk/chains";
 import { node } from "@zama-fhe/sdk/node";
 import { createVaultClient, type BatchRef } from "@zama-fhe/sdk/vaults";
 import { createConfig } from "@zama-fhe/sdk/viem";
-import { readBatchTxs } from "../src/lib/batchLogs.ts";
-import { appendEntry, batchOf, type RunEntry } from "../src/lib/recorder.ts";
-import { CSHARE, CUSDC, DECIMALS, PERMIT_CONTRACTS, readBalance, readPosition, USDC, vault } from "../src/lib/vault.ts";
+import { readBatchTxs } from "../src/features/desk/api/batch-logs.ts";
+import { appendEntry, batchOf, type RunEntry } from "../src/utils/recording.ts";
+import { CSHARE, CUSDC, DECIMALS, PERMIT_CONTRACTS, USDC, vault } from "../src/config/contracts.ts";
+import { readBalance, readPosition } from "../src/features/desk/api/read-vault.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 process.loadEnvFile(`${root}.env`);

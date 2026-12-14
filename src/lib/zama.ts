@@ -8,7 +8,7 @@ import { web } from "@zama-fhe/sdk/web";
 import { createConfig, createStorage, fallback, http } from "wagmi";
 import { sepolia } from "wagmi/chains";
 import { injected } from "wagmi/connectors/injected";
-import { runStore } from "./recorder";
+import { runStore } from "@/stores/run-store";
 
 const rpcs = ["https://ethereum-sepolia-rpc.publicnode.com", process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL]
   .filter((url): url is string => Boolean(url))

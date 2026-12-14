@@ -1,9 +1,9 @@
 import { Lock, LockOpen } from "lucide-react";
 import { formatUnits } from "viem";
 import { Badge } from "@/components/ui/badge";
-import { canRead, type Val, type Viewer } from "@/lib/steps";
-import { short } from "@/lib/utils";
-import { DECIMALS, txUrl } from "@/lib/vault";
+import { canRead, type Val, type Viewer } from "@/utils/visibility";
+import { short } from "@/utils/format";
+import { DECIMALS, txUrl } from "@/config/contracts";
 
 const BASE = "h-auto gap-1.5 rounded-md border-0 px-2 py-0.5 text-sm font-semibold tabular-nums";
 const PUBLIC = `${BASE} bg-public text-public-foreground`;

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { appendEntry, type RunEntry } from "./recorder.ts";
+import { appendEntry, type RunEntry } from "./recording.ts";
 
 test("entries append and bigints survive as strings", () => {
   const first: RunEntry = { at: "t0", role: "custody", kind: "deposit", batchId: 666n };

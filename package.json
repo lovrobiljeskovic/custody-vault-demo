@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "script": "tsx scripts/run.ts",
-    "test": "tsx --test src/lib/*.test.ts",
+    "test": "tsx --test \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "dev": "next dev",
     "build": "next build",

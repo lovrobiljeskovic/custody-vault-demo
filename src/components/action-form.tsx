@@ -6,8 +6,9 @@ import { Check, Circle, LoaderCircle, Minus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { txUrl } from "@/lib/vault";
-import { cn, errorText } from "@/lib/utils";
+import { txUrl } from "@/config/contracts";
+import { cn } from "@/lib/utils";
+import { errorText } from "@/utils/format";
 
 /** Report progress: `at(2)` starts step 2, `at(2, hash)` attaches its transaction. */
 export type Progress = (index: number, txHash?: string) => void;

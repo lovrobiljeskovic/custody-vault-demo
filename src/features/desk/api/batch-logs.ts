@@ -1,5 +1,5 @@
 import { decodeEventLog, parseAbi, type Address, type Hex, type PublicClient } from "viem";
-import { sameAddress } from "./utils.ts";
+import { sameAddress } from "../../../utils/format.ts";
 
 const BATCHER_EVENTS = parseAbi([
   "event BatchDispatched(uint256 indexed batchId)",
