@@ -1,7 +1,7 @@
 # Confidential yield for custody clients
 
-- **Hosted app (demo mode, no wallet needed):** TODO: link added when the app is hosted
-- **Video walkthrough:** TODO: link added when the video is recorded
+- **Hosted app (demo mode, no wallet needed):** https://custody-vault-demo.vercel.app
+- **Video walkthrough:** https://www.youtube.com/watch?v=u_smQqSOYSE
 
 A custodian's client portal for Zama confidential vaults on Sepolia, plus a step-by-step replay of one real deposit and one real withdrawal. For every step the replay answers three questions: who sent the transaction, who was granted access to the encrypted value and by what, and who can decrypt it.
 
